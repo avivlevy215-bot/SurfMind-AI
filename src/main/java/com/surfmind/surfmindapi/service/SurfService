@@ -1,0 +1,30 @@
+package com.surfmind.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.surfmind.client.WeatherApiClient;
+import com.surfmind.model.SurfData;
+import com.surfmind.model.RecommendationResponse;
+
+@Service
+public class SurfService {
+
+    @Autowired
+    private WeatherApiClient weatherApiClient;
+
+    public RecommendationResponse getRecommendation(String spot){
+
+        SurfData data =
+                weatherApiClient.getSurfConditions(spot);
+
+        String recommendation =
+                "Great for intermediate surfers";
+
+        return new RecommendationResponse(
+                spot,
+                data,
+                recommendation
+        );
+    }
+}

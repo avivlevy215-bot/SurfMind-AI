@@ -1,0 +1,28 @@
+package com.surfmind.surfmindapi.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.surfmind.surfmindapi.model.RecommendationResponse;
+import com.surfmind.surfmindapi.service.SurfService;
+
+@RestController
+public class SurfController {
+
+    @Autowired
+    private SurfService surfService;
+
+    @GetMapping("/")
+    public String home() {
+        return "API WORKS";
+    }
+
+    @GetMapping("/api/surf/recommend")
+    public RecommendationResponse getRecommendation(
+            @RequestParam String spot) {
+
+        return surfService.getRecommendation(spot);
+    }
+}
